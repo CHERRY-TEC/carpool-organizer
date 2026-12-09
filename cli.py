@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+# RideTogether - Carpool Organizer (Python 3)
 """RideTogether - Day Scholar Carpool Organizer (terminal version).
 
 Runs entirely in the terminal with no third-party packages.
