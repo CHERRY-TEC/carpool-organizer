@@ -4,7 +4,7 @@
     {
       "label": "Run Carpool Organizer",
       "type": "shell",
-      "command": "python cli.py",
+      "command": "python carpool_organizer.py",
       "options": {
         "cwd": "${workspaceFolder}"
       },

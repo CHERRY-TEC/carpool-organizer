@@ -5,9 +5,18 @@
       "name": "Run Carpool Organizer",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/cli.py",
+      "program": "${workspaceFolder}/carpool_organizer.py",
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    },
+    {
+      "name": "Python: Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${fileDirname}",
       "justMyCode": true
     }
   ]
