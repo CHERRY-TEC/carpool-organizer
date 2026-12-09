@@ -5,7 +5,7 @@
       "name": "Run Carpool Organizer",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/carpool_organizer.py",
+      "program": "${workspaceFolder}/run_app.py",
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}",
       "justMyCode": true
