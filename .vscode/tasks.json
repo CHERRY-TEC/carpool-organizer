@@ -2,11 +2,18 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Carpool Organizer",
+      "label": "Run Carpool App",
       "type": "shell",
-      "command": "python run_app.py",
+      "command": "if (Get-Command python -ErrorAction SilentlyContinue) { python run_app.py } elseif (Get-Command py -ErrorAction SilentlyContinue) { py -3 run_app.py } else { Write-Host 'PYTHON NOT INSTALLED - install from python.org and tick Add Python to PATH' }",
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-Command"]
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
       },
       "problemMatcher": [],
       "presentation": {
