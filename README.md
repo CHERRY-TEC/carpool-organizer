@@ -2,6 +2,14 @@
 
 Two versions of the same project live here: a **terminal app** (`cli.py`) and a **browser app** (`index.html`). Both use the same grouping rules and save data locally.
 
+## One-file version
+
+`carpool_organizer.py` is a complete standalone copy of the terminal app. Copy only that file anywhere, open it in VS Code, and run it — it needs no other project files, no install and no internet.
+
+```powershell
+python carpool_organizer.py
+```
+
 ## Run in the terminal (recommended)
 
 ```powershell
