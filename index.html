@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RideTogether — Day Scholar Carpool Organizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14M6 17v2M18 17v2M4 13l1.6-5.2A2 2 0 0 1 7.5 6.3h9a2 2 0 0 1 1.9 1.5L20 13M4 13h16v4H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">RideTogether</div>
+          <div class="brand-sub">Day scholar carpool organizer</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="sampleBtn">Load sample data</button>
+        <button class="btn ghost" id="exportStudentsBtn">Students CSV</button>
+        <button class="btn ghost" id="exportGroupsBtn">Groups CSV</button>
+        <button class="btn primary" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+          Print groups
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Everyone gets a ride, nobody travels alone.</h1>
+        <p>Add the students in your batch, group them by area and pickup time, assign drivers and seats, then print or export the final carpool list.</p>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-value" id="statStudents">0</span><span class="stat-label">Students</span></div>
+        <div class="stat"><span class="stat-value" id="statDrivers">0</span><span class="stat-label">Drivers</span></div>
+        <div class="stat"><span class="stat-value" id="statCars">0</span><span class="stat-label">Cars planned</span></div>
+        <div class="stat stat-warn"><span class="stat-value" id="statNeeds">0</span><span class="stat-label">Need a driver</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel form-panel no-print">
+        <h2 class="panel-title">Add a student</h2>
+        <form id="studentForm" novalidate>
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="name" placeholder="e.g. Ananya Rao" maxlength="40" required />
+          </label>
+          <label class="field">
+            <span>Area / locality</span>
+            <input type="text" id="area" placeholder="e.g. Green Valley" maxlength="50" required />
+          </label>
+          <label class="field">
+            <span>Pickup time</span>
+            <input type="time" id="time" required />
+          </label>
+
+          <div class="field">
+            <span>Role</span>
+            <div class="segmented" role="radiogroup" aria-label="Role">
+              <label><input type="radio" name="role" value="rider" checked /><span>Rider</span></label>
+              <label><input type="radio" name="role" value="driver" /><span>Driver</span></label>
+            </div>
+          </div>
+
+          <label class="field" id="seatsField" hidden>
+            <span>Seats available (passengers)</span>
+            <input type="number" id="seats" min="1" max="8" value="3" />
+          </label>
+
+          <details class="coords">
+            <summary>Add location coordinates <span class="muted">(optional)</span></summary>
+            <div class="coords-body">
+              <label class="field"><span>Latitude</span><input type="number" id="lat" step="any" placeholder="17.3850" /></label>
+              <label class="field"><span>Longitude</span><input type="number" id="lng" step="any" placeholder="78.4867" /></label>
+              <button type="button" class="btn small ghost" id="locateBtn">Use my current location</button>
+              <p class="hint">Enable “match nearby areas” below to group areas within a radius using these coordinates.</p>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveBtn">Add student</button>
+            <button type="button" class="btn ghost" id="cancelBtn" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <div class="settings">
+          <h3 class="panel-title small">Grouping settings</h3>
+          <label class="field inline">
+            <span>Time window (minutes)</span>
+            <input type="number" id="timeWindow" min="0" max="120" value="15" />
+          </label>
+          <label class="switch-row">
+            <span>
+              <strong>Match nearby areas</strong>
+              <small>Use coordinates instead of exact area names</small>
+            </span>
+            <input type="checkbox" id="useCoords" />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="field inline" id="radiusField" hidden>
+            <span>Nearby radius (km)</span>
+            <input type="number" id="radiusKm" min="0.1" max="50" step="0.1" value="2" />
+          </label>
+          <p class="hint">Changes apply instantly and are saved in this browser.</p>
+        </div>
+      </aside>
+
+      <main class="panel results-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="panel-title">Carpool groups</h2>
+            <p class="section-sub" id="groupSummary">Add students to see groups.</p>
+          </div>
+        </div>
+        <div id="groups" class="groups"></div>
+
+        <div class="section-head students-head no-print">
+          <h2 class="panel-title">Students <span class="count" id="studentCount">0</span></h2>
+          <button class="btn danger small" id="clearBtn">Clear all</button>
+        </div>
+        <div class="table-wrap no-print">
+          <table>
+            <thead><tr><th>Name</th><th>Area</th><th>Pickup</th><th>Role</th><th>Seats</th><th>Coordinates</th><th></th></tr></thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

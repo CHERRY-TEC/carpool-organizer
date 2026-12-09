@@ -1,0 +1,42 @@
+HOW TO RUN ON ANOTHER LAPTOP (TERMINAL)
+=======================================
+
+1. Copy the ZIP to the other laptop (USB, Google Drive, email, etc.).
+
+   IMPORTANT: do NOT double-click run.bat from inside the ZIP.
+   Right-click the ZIP -> Extract All -> choose a folder (e.g. Desktop\carpool-organizer)
+   -> Extract. Then open that extracted folder and run from there.
+
+2. Make sure Python 3 is installed:
+     python --version
+   On Windows you can also try:  py --version
+   If missing, install from https://www.python.org/downloads/
+   IMPORTANT: tick "Add Python to PATH" during installation.
+
+3. EASIEST: double-click run.bat in the extracted folder.
+
+   OR open a terminal in this folder and run:
+
+   Windows (PowerShell or CMD):
+     cd "path\to\this\folder"
+     python cli.py
+
+   Mac / Linux:
+     cd /path/to/this/folder
+     python3 cli.py
+
+   Or just double-click run.bat (Windows) / run.sh (Mac or Linux).
+
+4. In the menu, type 10 to load sample data, then 5 to print carpool groups.
+
+YOUR DATA
+---------
+carpool_data.json holds your students. Copy it too if you want the same data
+on the other laptop. Without it, the app starts empty.
+
+EXPORTS
+-------
+carpool-students.csv, carpool-groups.csv and carpool-groups.txt are written
+into this same folder when you use the export options.
+
+No internet, no pip install and no database are needed.

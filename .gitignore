@@ -1,0 +1,16 @@
+# Local data and generated exports
+carpool_data.json
+carpool-*.csv
+carpool-groups.txt
+
+# Packages and local deployment artifacts
+*.zip
+.vercel/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors / OS
+.DS_Store
+Thumbs.db
