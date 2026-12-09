@@ -1,0 +1,30 @@
+🚗 Same area. Same college timing. Still four separate rides and one half-empty car.
+
+That was a real problem for us as day scholars — so we built something for it.
+
+RideTogether — Day Scholar Carpool Organizer ✅
+📅 December 2026
+
+The idea was simple: students from the same locality who leave around the same time shouldn't be travelling alone. We built a tool that groups students by area and pickup window, assigns drivers and seats, and prints a clean carpool plan that everyone can follow.
+
+What it does:
+• Records each student's name, area, pickup time, role and available seats
+• Groups nearby areas and clusters pickup times within a 15-minute window
+• Assigns drivers automatically and flags groups that still need one
+• Exports the final plan to CSV and generates a printable report
+• Bonus: uses real coordinates (haversine distance) to match nearby areas
+
+We built it in Python 3.12 using only the standard library, plus a browser version for anyone who prefers a UI. Along the way we worked with lists, dictionaries, sorting, file handling, JSON and CSV — and learned how much good grouping logic depends on clean data.
+
+The biggest takeaway for me: a project doesn't need to be huge to be useful. Ours solves a problem we personally face every morning.
+
+Huge thanks to my teammates:
+👩‍💻 Kunta Sharanya — grouping logic and area matching
+👩‍💻 Moode Madhavi — terminal interface and CLI flow
+👩‍💻 Singireddy Charishma — testing, documentation and presentation
+
+And heartfelt gratitude to Ms. Pravalika and our mentors at Malla Reddy Technical Campus for guiding us and pushing us to think beyond the obvious solution.
+
+Feeling grateful, tired, and genuinely proud of what this little team pulled off. On to the next one! 💪✨
+
+#Python #StudentProjects #ProjectShowcase #Carpool #DayScholars #Hackathon #CodingJourney #ProblemSolving #MallaReddyTechnicalCampus #TechStudents #LinkedInForStudents
